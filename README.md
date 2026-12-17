@@ -14,7 +14,10 @@ This educational project investigates denial-of-service (DoS) and distributed de
 ## Practical evidence and command lines
 
 ### 1. Oracle VirtualBox laboratory
+<img width="957" height="610" alt="image" src="https://github.com/user-attachments/assets/2ac943b3-857f-4f18-906b-a51f804a96a6" />
 Kali Linux acts as the investigation workstation and Ubuntu acts as the laboratory server. Verify that the virtual adapters use the authorised isolated network before testing. The supplied terminal screenshots demonstrate that both guests are running; they do not establish adapter mode or isolation.
+
+
 
 ### 2. Kali Linux network configuration
 ```bash
@@ -32,26 +35,35 @@ free -h
 **Screenshot summary:** The supplied Ubuntu screenshot shows two active Ethernet interfaces. The secondary interface is on the same private subnet as Kali. Memory and hostname results require additional evidence.
 
 ### 4. Connectivity baseline
+<img width="960" height="469" alt="image" src="https://github.com/user-attachments/assets/0ee3ad29-e5c1-45de-a380-9622e7454f85" />
+
 ```bash
 ping -c 4 <authorised-private-Ubuntu-IP>
 ```
 After verifying isolation, send four ordinary diagnostic requests. Record packet loss and round-trip time. **Evidence pending.**
 
 ### 5. Wireshark packet capture and analysis
+<img width="1225" height="682" alt="image" src="https://github.com/user-attachments/assets/21da7092-1ae5-444d-837a-d74586b523ed" />
+
 ```bash
 wireshark
 ```
 Select the verified laboratory adapter, capture the four diagnostic requests and replies, stop the capture and apply the display filter `icmp`. Examine source, destination, protocol, packet length and timestamp. **Genuine Wireshark screenshot pending**; no packet counts or test results have been claimed.
 
 ### 6. Recorded incident analysis
+<img width="800" height="553" alt="image" src="https://github.com/user-attachments/assets/9cd7eba4-43b7-4197-90f7-a4b844e67614" />
+
 ```bash
 wireshark -r approved-capture.pcapng
 ```
 Use a tutor-approved offline capture. Inspect Protocol Hierarchy, Conversations and I/O Graphs, comparing traffic patterns with the baseline. Do not replay recorded traffic. A traffic increase alone does not prove malicious intent. **Evidence pending.**
 
 ### 7. Ubuntu resource monitoring
+<img width="836" height="529" alt="image" src="https://github.com/user-attachments/assets/65638ad5-13dd-4221-9fd7-dcbaca2ee339" />
+
 ```bash
 top
+
 free -h
 uptime
 ip -s link
@@ -59,6 +71,8 @@ ip -s link
 Record CPU, available memory, system load and network counters. These show current system behaviour, not measurements from a historical attack. **Evidence pending.**
 
 ### 8. Firewall and system logs
+<img width="836" height="425" alt="image" src="https://github.com/user-attachments/assets/dd56687a-a225-4dae-805d-20e1c76325cc" />
+
 ```bash
 sudo ufw status verbose
 journalctl -p warning -n 30 --no-pager
